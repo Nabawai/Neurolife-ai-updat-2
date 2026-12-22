@@ -4,8 +4,10 @@ services:
     container_name: neurolife-siox-neural-worker
     restart: unless-stopped
 
+    # Bind only to loopback. Do not publish Ollama directly to a public interface.
+    # Remote callers must use a separately authenticated private gateway.
     ports:
-      - "11434:11434"
+      - "127.0.0.1:11434:11434"
 
     environment:
       OLLAMA_HOST: "0.0.0.0:11434"
